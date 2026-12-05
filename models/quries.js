@@ -49,10 +49,23 @@ async function existingUser(email) {
   return result.rowCount;
 }
 
+async function removePostDB(id) {
+  await pool.query("UPDATE messages SET deleted=true WHERE id=$1", [id]);
+}
+
+async function addPost(author, title, description, user_id) {
+  await pool.query(
+    "INSERT INTO messages (author, title, description, user_id) VALUES ($1, $2, $3, $4)",
+    [author, title, description, user_id],
+  );
+}
+
 module.exports = {
   validateUser,
   getUser,
   getContent,
   insertUser,
   existingUser,
+  removePostDB,
+  addPost,
 };

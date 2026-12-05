@@ -11,7 +11,7 @@
       <h1>
         <% if (user) { %>
         Welcome,
-        <%= user.name %>!
+        <%= user.last_name %>!
         <% } else { %>
         Welcome, stranger!
         <% } %>
@@ -19,8 +19,14 @@
 
       <nav>
         <ul>
-          <li><a href="/login">Login</a></li>
+          <li><a href="/">Home</a></li>
+          <li><a href="/addPost">Add Post</a></li>
+          <% if(user?.is_admin) { %>
+          <li><a href="/deletedPosts">Deleted Posts</a></li>
+          <% } %>
+          <li><a href="/login">Log in</a></li>
           <li><a href="/register">Sign up</a></li>
+          <li><a href="/logout">Log out</a></li>
         </ul>
       </nav>
     </header>

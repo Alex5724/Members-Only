@@ -1,0 +1,15 @@
+<% const visiblePosts = (posts ?? []).filter((post) => post.deleted !== false);
+%>
+
+<section class="posts" aria-label="Lista postărilor">
+  <% if (visiblePosts.length > 0) { visiblePosts.forEach((post) => { %>
+  <article class="post">
+    <h2><%= post.title %></h2>
+    <p><%= post.description %></p>
+    <p class="post-meta"><%= post.created_at %> by <%= post.author %></p>
+  </article>
+  <% }) %>
+  <% } else { %>
+  <p class="empty-posts">No posts :(</p>
+  <% } %>
+</section>

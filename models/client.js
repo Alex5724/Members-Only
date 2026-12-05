@@ -25,6 +25,7 @@ async function main() {
     description TEXT NOT NULL,
     created_at TEXT DEFAULT TO_CHAR(NOW(), 'DD FMMonth YYYY "at" HH24:MI:SS'),
     author TEXT NOT NULL,
+    deleted boolean NOT NULL DEFAULT false;
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE
   );
 `);

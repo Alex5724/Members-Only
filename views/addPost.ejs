@@ -1,0 +1,34 @@
+<link rel="stylesheet" href="/styles/addPost.css" />
+
+<form action="/addPost" method="post" class="post-form">
+  <fieldset>
+    <legend>Post</legend>
+
+    <label for="title">Title</label>
+    <input
+      type="title"
+      name="title"
+      id="title"
+      maxlength="60"
+      pattern="[\p{L}' -]+"
+      title="Use only letters, spaces, apostrophe or hyphen"
+      required
+    />
+    <% if (errors?.length) { %>
+    <% errors.forEach((error) => { %>
+    <p><%= error.msg %></p>
+    <% }) %>
+    <% } %>
+    <label for="description">Description</label>
+    <textarea
+      type="text"
+      name="description"
+      id="description"
+      maxlength="200"
+      pattern="[\p{L}0-9' .!?-]+"
+      required
+    ></textarea>
+
+    <button type="submit">Post</button>
+  </fieldset>
+</form>

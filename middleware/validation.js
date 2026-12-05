@@ -1,5 +1,5 @@
 const { body, matchedData, validationResult } = require("express-validator");
-const { insertUser, existingUser } = require("../models/quries");
+const { insertUser, existingUser, addPost } = require("../models/quries");
 const bcrypt = require("bcrypt");
 const passport = require("passport");
 
@@ -91,6 +91,38 @@ const validateLoginFields = [
     .withMessage("Password is too long"),
 ];
 
+const validatePostFields = [
+  body("title")
+    .isString()
+    .withMessage("The title must be a string")
+    .bail()
+    .trim()
+    .notEmpty()
+    .withMessage("The title is required")
+    .bail()
+    .isLength({ max: 60 })
+    .withMessage("The title must be maximum 60 characters long")
+    .bail()
+    .matches(/^[\p{L}' -]+$/u)
+    .withMessage("Use only letters, spaces, apostrophe or hyphen"),
+
+  body("description")
+    .isString()
+    .withMessage("The description must be a string")
+    .bail()
+    .trim()
+    .notEmpty()
+    .withMessage("The description is required")
+    .bail()
+    .isLength({ max: 200 })
+    .withMessage("The description must be maximum 200 characters long")
+    .bail()
+    .matches(/^[\p{L}0-9' .!?-]+$/u)
+    .withMessage(
+      "Use only letters, numbers, spaces, apostrophes, periods, exclamation marks, question marks, or hyphens",
+    ),
+];
+
 const validateCreateUser = [
   ...validateRegisterFields,
 
@@ -152,7 +184,28 @@ const validateLoginUser = [
   }),
 ];
 
+const validateCreatePost = [
+  ...validatePostFields,
+
+  async (req, res, next) => {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      return res.status(400).render("addPost", { errors: errors.array() });
+    }
+
+    try {
+      const { title, description } = matchedData(req);
+      await addPost(req.user.first_name, title, description, req.user.id);
+      return res.redirect("/");
+    } catch (error) {
+      return next(error);
+    }
+  },
+];
+
 module.exports = {
   validateCreateUser,
   validateLoginUser,
+  validateCreatePost,
 };

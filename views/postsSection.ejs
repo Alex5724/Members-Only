@@ -1,12 +1,42 @@
+<% const visiblePosts = (posts ?? []).filter((post) => post.deleted !== true);
+%>
+
 <section class="posts" aria-label="Lista postărilor">
-  <% if (posts?.length > 0) { %> <% posts.forEach((post) => { %>
+  <% if (visiblePosts.length > 0) { visiblePosts.forEach((post) => { %>
   <article class="post">
     <h2><%= post.title %></h2>
     <p><%= post.description %></p>
+    <% if(user) { %>
     <p class="post-meta"><%= post.created_at %> by <%= post.author %></p>
+    <% } else { %>
+    <p class="post-meta">Log in to see the time and author</p>
+    <% } %>
+    <% if(user?.is_admin) { %><button
+      class="delete-btn"
+      onclick="removePost('<%= post.id %>', this)"
+    >
+      Delete
+    </button>
+    <% } %>
   </article>
   <% }) %>
   <% } else { %>
   <p class="empty-posts">No posts :(</p>
   <% } %>
 </section>
+
+<script>
+  async function removePost(id, button) {
+    const response = await fetch(`removePost/${id}`, {
+      method: "PATCH",
+    });
+
+    if (response.ok) {
+      button.closest(".post").remove();
+    }
+  }
+
+  function existingPosts(posts) {
+    return posts.filter((post) => post.deleted !== true);
+  }
+</script>
