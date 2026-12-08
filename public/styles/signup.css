@@ -122,3 +122,21 @@ input[type="checkbox"]:checked::before {
   color: #b42318;
   font-size: 0.9rem;
 }
+
+@media (max-width: 1024px) {
+  .register-form fieldset {
+    width: min(400px, calc(100vw - 3rem));
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .register-form fieldset {
+    width: calc(100vw - 2rem);
+    padding: 1.25rem;
+  }
+
+  .register-form legend {
+    font-size: 1.3rem;
+  }
+}

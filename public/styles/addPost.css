@@ -96,3 +96,25 @@
   color: #b42318;
   font-size: 0.9rem;
 }
+
+@media (max-width: 1024px) {
+  .post-form fieldset {
+    width: min(400px, calc(100vw - 3rem));
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .post-form fieldset {
+    width: calc(100vw - 2rem);
+    padding: 1.25rem;
+  }
+
+  .post-form textarea {
+    min-height: 150px;
+  }
+
+  .post-form legend {
+    font-size: 1.3rem;
+  }
+}
